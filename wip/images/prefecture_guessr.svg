@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-labelledby="title desc">
+  <title id="title">PrefectureGuessr placeholder</title>
+  <desc id="desc">A starry map-inspired placeholder image.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#1d315d"/>
+      <stop offset="1" stop-color="#0a1024"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="68%" cy="20%" r="70%">
+      <stop offset="0" stop-color="#f4d58d" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f4d58d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="420" height="420" fill="url(#bg)"/>
+  <rect width="420" height="420" fill="url(#spot)"/>
+  <path d="M76 248 C116 148 220 104 320 140 C274 178 266 240 306 292 C214 322 126 308 76 248Z" fill="#9fd3ff" opacity="0.32"/>
+  <path d="M126 230 C154 176 216 146 276 160 C246 190 242 230 268 264 C212 282 162 270 126 230Z" fill="#f8f5ff" opacity="0.18"/>
+  <circle cx="88" cy="78" r="3" fill="#fff" opacity="0.75"/>
+  <circle cx="324" cy="82" r="2" fill="#fff" opacity="0.65"/>
+  <circle cx="358" cy="248" r="2" fill="#fff" opacity="0.55"/>
+  <text x="30" y="362" fill="#f8f5ff" font-family="Segoe UI, sans-serif" font-size="31" font-weight="700">PrefectureGuessr</text>
+</svg>

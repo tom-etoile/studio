@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-labelledby="title desc">
+  <title id="title">Studio notes placeholder</title>
+  <desc id="desc">A notebook and spotlight themed placeholder image.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#243b64"/>
+      <stop offset="1" stop-color="#0a1024"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="10%" r="80%">
+      <stop offset="0" stop-color="#f4d58d" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#f4d58d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="420" height="420" fill="url(#bg)"/>
+  <rect width="420" height="420" fill="url(#spot)"/>
+  <rect x="100" y="92" width="220" height="190" rx="14" fill="#f8f5ff" opacity="0.2"/>
+  <path d="M132 140 H288 M132 178 H288 M132 216 H250" stroke="#f8f5ff" stroke-width="8" stroke-linecap="round" opacity="0.28"/>
+  <path d="M286 242 l42 42" stroke="#f4d58d" stroke-width="12" stroke-linecap="round" opacity="0.6"/>
+  <circle cx="323" cy="279" r="12" fill="#f4d58d" opacity="0.65"/>
+  <text x="34" y="362" fill="#f8f5ff" font-family="Segoe UI, sans-serif" font-size="31" font-weight="700">Studio Notes</text>
+</svg>

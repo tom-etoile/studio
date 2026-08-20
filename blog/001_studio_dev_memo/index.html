@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio 制作ログ | Tom Etoile Studio</title>
+    <meta name="description" content="GitHub Pages による個人サイトの制作記録">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../blog.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="site-logo" href="../../index.html#top" aria-label="Tom Etoile Studio Home">Tom Etoile Studio</a>
+        <nav class="site-nav" aria-label="メインナビゲーション">
+            <a href="../../index.html#works">Works</a>
+            <a href="../../index.html#blog">Blog</a>
+            <a href="../../index.html#news">News</a>
+            <a href="../../index.html#about">About</a>
+        </nav>
+    </header>
+
+    <main class="wrapper article-layout">
+        <article class="article-card">
+            <header class="article-header">
+                <p class="eyebrow">Notes</p>
+                <time datetime="2026-07-07">2026.07.07</time>
+                <h1>Studio 制作ログ</h1>
+                <p class="hero-copy">GitHub Pages による個人サイト制作記録。</p>
+            </header>
+
+            <div class="article-body">
+                <section>
+                    <h2>方針</h2>
+                    <ul>
+                        <li>サイトタイトルは <strong>Tom Etoile Studio</strong> </li>
+                        <li>星・バレエ・スタジオ感のあるデザイン</li>
+                        <li>友人向け公開を想定した、ゲーム・謎解き制作の個人ページ</li>
+                        <li>メインコンテンツは、作品群、ブログ群、お知らせ(更新履歴)</li>
+                        <li>ナビゲーションやフッターも作成</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>実装内容</h2>
+
+                    <h3>デザイン</h3>
+                    <ul>
+                        <li>星空背景</li>
+                        <li>舞台照明風の光</li>
+                        <li>ガラス調カード</li>
+                        <li>細い装飾線</li>
+                        <li>紺・白・淡い金・薄紫系の配色</li>
+                        <li>Etoile らしさを残しつつ、直接的なバレエモチーフは控えめ</li>
+                    </ul>
+
+                    <h3>全体構成</h3>
+                    <ul>
+                        <li>ナビゲーション追加：<code>Works / Blog / News / About</code></li>
+                        <li><code>Works</code> セクションの追加</li>
+                        <li><code>Blog</code> セクションの追加</li>
+                        <li><code>News</code> 更新履歴の追加</li>
+                        <li><code>About</code> の追加</li>
+                        <li>フッター追加</li>
+                        <li>縦スクロール可能なページ構成に</li>
+                    </ul>
+
+                    <h3>カード構成</h3>
+                    <ul>
+                        <li>カードの基本構成：<code>タイトル / 説明文 / リンク</code></li>
+                        <li>カードの最大列数を2列に制限</li>
+                        <li>カードの左側に説明文、右側に画像を配置</li>
+                    </ul>
+
+                    <h3>図書館謎2024・2025</h3>
+                    <ul>
+                        <li>作品の再構成</li>
+                        <li>HTML / CSS / JavaScript の分離</li>
+                        <li><code>hidden</code> 属性を使った表示制御</li>
+                        <li>ひらがな入力のカタカナ正規化</li>
+                        <li>正解後のスクロール処理</li>
+                        <li>ヒントページの追加</li>
+                        <li>段階式ヒント構成</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>トラブルシューティング</h2>
+                    <h3>カード横並び問題</h3>
+                    <h4>問題</h4>
+                    <p>横に並べるカードの最大列数が2列に制限されていない。</p>
+                    <h4>原因</h4>
+                    <p><code>style.css</code> に以下の指定が残存。</p>
+                    <pre><code>grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));</code></pre>
+                    <p><code>auto-fit</code> により、画面幅に応じて3列以上に自動展開。</p>
+                    <h4>解決策</h4>
+                    <p><code>.card-container</code> を2列固定寄りに変更。</p>
+                    <pre><code>
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+                    </code>
+                    </pre>
+                    <p>スマホでは1列化。</p>
+                    <pre><code>
+@media (max-width: 900px) {
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+}
+                    </code></pre>
+                </section>
+
+                <section>
+                    <h3>カード画像の引き伸ばし問題</h3>
+                    <h4>問題</h4>
+                    <p>画像が縦に大きく伸び、カード全体の高さが画像に引っ張られる状態。特に図書館謎カードの画像が大きく表示され、レイアウトが崩れる。</p>
+                    <h4>原因</h4>
+                    <ul>
+                        <li><code>card-with-media</code> / <code>card-media</code> 用CSSの不足</li>
+                        <li>画像の実サイズがそのままカード高さへ影響</li>
+                        <li>画像枠のサイズ固定不足</li>
+                        <li>既存CSSの後勝ち問題</li>
+                    </ul>
+                    <h4>解決策</h4>
+                    <p><code>style.css</code> の末尾にカードレイアウト固定CSSを追加。</p>
+                    <ul>
+                        <li>カード最大2列</li>
+                        <li>画像サイズ固定</li>
+                        <li>画像によるカード高さの暴走を抑制</li>
+                        <li>SVG全体の表示維持</li>
+                    </ul>
+                    <pre><code>
+.card-with-media {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 160px;
+    gap: 18px;
+    align-items: start;
+    min-height: 0;
+}
+
+.card-media {
+    width: 160px;
+    height: 160px;
+    margin: 0;
+    align-self: start;
+    justify-self: end;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+                </code></pre>
+                </section>
+
+                <section>
+                    <h3>Mac(Safari)表示の白飛び問題</h3>
+                    <h4>問題</h4>
+                    <p>Macで開くとページ全体が白っぽく表示。暗い背景が出ず、文字やカードが白飛びしたような状態。</p>
+                    <h4>原因</h4>
+                    <p>暗い背景が <code>body</code> のみに依存。Safari / Mac環境で背景描画・キャッシュ・疑似要素の重なり順の影響を受けた可能性。星空背景の
+                        <code>z-index</code> が裏に潜りすぎた可能性。
+                    </p>
+                    <h4>解決策</h4>
+                    <p><code>html</code> にも背景色を指定。</p>
+                    <pre><code>html {background-color: #090f1f;}</code></pre>
+                    <p><code>body</code> に背景色と背景画像を再指定。</p>
+                    <pre><code>
+body {
+    background-color: var(--bg-deep);
+    background-image:
+        radial-gradient(circle at 50% 0%, rgba(244, 213, 141, 0.18), transparent 28rem),
+        radial-gradient(circle at 15% 12%, rgba(159, 211, 255, 0.16), transparent 22rem),
+        linear-gradient(180deg, var(--bg-deep), var(--bg-night) 48%, var(--bg-blue));
+    background-attachment: fixed;
+}
+                    </code></pre>
+                    <p>主要要素を背景より前面に配置。</p>
+                    <pre><code>
+.site-header,
+.wrapper,
+.site-footer {
+    position: relative;
+    z-index: 1;
+}
+                    </code></pre>   
+                </section>
+            </div>
+        </article>
+
+        <a class="back-link" href="../../index.html#blog">← Blog に戻る</a>
+    </main>
+
+    <footer class="site-footer">
+        <small>&copy; Tom Etoile Studio</small>
+    </footer>
+</body>
+
+</html>

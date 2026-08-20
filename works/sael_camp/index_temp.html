@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOUR / SAEL | Tom Etoile Studio</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="wrapper answer-wrapper">
+        <form id="tour-form" class="answer-form" novalidate>
+            <label for="tour-answer">
+                <span>答えを入力</span>
+                <span class="label-translation" lang="en">Enter your answer</span>
+            </label>
+            <div class="answer-row">
+                <input id="tour-answer" name="tour-answer" type="text" autocomplete="off" autocapitalize="none" enterkeyhint="done" spellcheck="false">
+                <button type="submit">確認 <span lang="en">Check</span></button>
+            </div>
+        </form>
+
+        <section id="tour-result" class="revealed-step" hidden>
+            <div class="instruction-box" tabindex="-1">
+                <div class="instruction-pair">
+                    <p>このゲームにおいて、波線が引かれた文章は全て嘘である。</p>
+                    <p lang="en">In this game, every sentence underlined with a wavy line is false.</p>
+                </div>
+                <div class="instruction-pair">
+                    <p>問題をもう一度解きなおせ。</p>
+                    <p lang="en">Solve the puzzle again.</p>
+                </div>
+            </div>
+
+            <form id="sael-form" class="answer-form" novalidate>
+                <label for="sael-answer">
+                    <span>答えを入力</span>
+                    <span class="label-translation" lang="en">Enter your answer</span>
+                </label>
+                <div class="answer-row">
+                    <input id="sael-answer" name="sael-answer" type="text" autocomplete="off" autocapitalize="none" enterkeyhint="done" spellcheck="false">
+                    <button type="submit">確認 <span lang="en">Check</span></button>
+                </div>
+            </form>
+
+            <div id="sael-result" class="instruction-box" tabindex="-1" hidden>
+                <div class="instruction-pair">
+                    <p>問題用紙を裏返せ。</p>
+                    <p lang="en">Turn the puzzle sheet over.</p>
+                </div>
+                <div class="instruction-pair">
+                    <p>SAELのロゴマークを丸印で囲み、ゲーム終了まで待機せよ。</p>
+                    <p lang="en">Circle the SAEL logo and wait until the game ends.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

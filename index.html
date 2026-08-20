@@ -3,22 +3,138 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tomzoo Page</title>
+    <title>Tom Etoile Studio</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="tom-etoile-studio.ico">
+    <link rel="apple-touch-icon" href="tom-etoile-studio.png" sizes="180x180">
+
 </head>
 <body>
-    <main class="wrapper">
-        <h1>Tomzoo Page</h1>
-        <section class="card-container">
-            <a class="card" href="prefecture_guessr/index.html">
-                <h2>PrefectureGuessr</h2>
-                <p>県を学ぼう</p>
-            </a>
-            <a class="card" href="libnazo_2024/index.html">
-                <h2>図書館謎</h2>
-                <p>過去に企画した謎解きを<br>一般公開用にリメイク</p>
-            </a>
+    <header class="site-header">
+        <a class="site-logo" href="#top" aria-label="Tom Etoile Studio Home">Tom Etoile Studio</a>
+        <nav class="site-nav" aria-label="メインナビゲーション">
+            <a href="#works">Works</a>
+            <a href="#blog">Blog</a>
+            <a href="#news">News</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <main id="top" class="wrapper">
+        <section class="hero" aria-labelledby="site-title">
+            <p class="eyebrow">Works & Blog</p>
+            <p class="site-title">Tom Etoile Studio</p>
+            <p class="hero-copy" aria-label="ヒーロー文">
+                トム エトワール スタジオ
+            </p>
+        </section>
+
+        <section id="works" class="section-block" aria-labelledby="works-title">
+            <div class="section-heading">
+                <p class="section-kicker">Works</p>
+                <h2 id="works-title">制作物</h2>
+            </div>
+
+            <div class="card-container">
+                <a class="card work-card card-with-media" href="works/prefecture_guessr/index.html">
+                    <div class="card-body">
+                        <span class="card-label">Game</span>
+                        <h3>PrefectureGuessr</h3>
+                        <p>日本の市から県を当てよう</p>
+                        <p>GeoGuessr の Japan Map 対策</p>
+                    </div>
+                    <figure class="card-media">
+                        <img src="works/prefecture_guessr/icon.png" alt="PrefectureGuessr の画面イメージ">
+                    </figure>
+                </a>
+
+                <a class="card work-card card-with-media" href="works/libnazo_2024/index.html">
+                    <div class="card-body">
+                        <span class="card-label">Puzzle</span>
+                        <h3>図書館謎 2024</h3>
+                        <p>説明文を追加予定</p>
+                    </div>
+                    <figure class="card-media">
+                        <img src="works/libnazo_2024/icon_libnazo_2024.png" alt="図書館謎 2024 の画面イメージ">
+                    </figure>
+                </a>
+
+                <a class="card work-card card-with-media" href="works/libnazo_2025/index.html">
+                    <div class="card-body">
+                        <span class="card-label">Puzzle</span>
+                        <h3>図書館謎 2025</h3>
+                        <p>説明文を追加予定</p>
+                    </div>
+                    <figure class="card-media">
+                        <img src="works/libnazo_2025/icon_libnazo_2025.png" alt="図書館謎 2025 の画面イメージ">
+                    </figure>
+                </a>
+            </div>
+        </section>
+
+        <section id="blog" class="section-block" aria-labelledby="blog-title">
+            <div class="section-heading">
+                <p class="section-kicker">Blog</p>
+                <h2 id="blog-title">記録</h2>
+            </div>
+
+            <div class="card-container">
+
+                <a class="card blog-card card-with-media" href="blog/001_studio_dev_memo/index.html">
+                    <div class="card-body">
+                        <span class="card-label">Notes</span>
+                        <h3>Studio 制作ログ</h3>
+                        <p>Studio 制作時のログ</p>
+                    </div>
+                    <figure class="card-media">
+                        <img src="blog/001_studio_dev_memo/icon.svg" alt="制作ログのイメージ">
+                    </figure>
+                </a>
+
+                <!-- <article class="card blog-card card-with-media">
+                    <div class="card-body">
+                        <span class="card-label">Play Log</span>
+                        <h3>プレイログ</h3>
+                        <p>説明文を追加予定</p>
+                    </div>
+                    <figure class="card-media">
+                        <img src="blog/002_play_log/icon.svg" alt="プレイログのイメージ">
+                    </figure>
+                </article> -->
+            </div>
+        </section>
+
+        <section id="news" class="section-block news-block" aria-labelledby="news-title">
+            <div class="section-heading">
+                <p class="section-kicker">News</p>
+                <h2 id="news-title">更新履歴</h2>
+            </div>
+
+            <ol class="news-list">
+                <li>
+                    <time datetime="2026-07-03">2026.07.03</time>
+                    <span>各コンテンツの引っ越しが終わりました。</span>
+                </li>
+                <li>
+                    <time datetime="2026-06-24">2026.06.24</time>
+                    <span>Tom Etoile Studio を公開しました。</span>
+                </li>
+            </ol>
+        </section>
+
+        <section id="about" class="section-block about-block" aria-labelledby="about-title">
+            <div class="section-heading">
+                <p class="section-kicker">About</p>
+                <h2 id="about-title">このサイトについて</h2>
+            </div>
+            <p>
+                Tom Etoile Studio は、個人で制作したゲームや謎解きなどの作品を公開するためのサイトです。<br>
+            </p>
         </section>
     </main>
+
+    <footer class="site-footer">
+        <small>&copy; Tom Etoile Studio</small>
+    </footer>
 </body>
 </html>

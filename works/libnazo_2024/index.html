@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>図書館謎 2024 | Tom Etoile Studio</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="site-logo" href="../../index.html#top" aria-label="Tom Etoile Studio Home">Tom Etoile Studio</a>
+        <nav class="site-nav" aria-label="メインナビゲーション">
+            <a href="../../index.html#works">Works</a>
+            <a href="../../blog/index.html">Blog</a>
+            <a href="../../index.html#news">News</a>
+            <a href="../../index.html#about">About</a>
+        </nav>
+    </header>
+
+    <main class="wrapper libnazo-wrapper">
+        <section class="hero libnazo-hero" aria-labelledby="libnazo-title">
+            <p class="eyebrow">Puzzle</p>
+            <h1 id="libnazo-title">図書館謎 2024</h1>
+            <p class="hero-copy">図書館で見つけた謎解き用紙から始まる、小さな謎解き作品です。</p>
+        </section>
+
+        <section class="nazo-panel" aria-labelledby="intro-title">
+            <div class="image-frame title-frame">
+                <img src="assets/title.png" alt="図書館謎 2024 タイトル画像">
+            </div>
+            <h2 id="intro-title">はじまり</h2>
+            <p>あなたは図書館で謎解きの用紙を見つけた。</p>
+            <p>「豪華賞品...!これは解かねば！」</p>
+        </section>
+
+        <section id="first-question" class="nazo-panel" aria-labelledby="first-question-title">
+            <div class="section-heading">
+                <p class="section-kicker">Question</p>
+                <h2 id="first-question-title">最初の謎</h2>
+            </div>
+
+            <div class="quiz-images">
+                <img src="assets/quiz_1.png" alt="クイズ1" class="quiz-img">
+                <img src="assets/quiz_2.png" alt="クイズ2" class="quiz-img">
+            </div>
+
+            <form id="initial-answer-form" class="answer-form">
+                <label for="initial-answer">キーワードをカタカナで入力せよ</label>
+                <div class="answer-row">
+                    <input type="text" id="initial-answer" name="initial-answer" autocomplete="off" required>
+                    <button type="submit">確認</button>
+                </div>
+            </form>
+
+            <p id="incorrect-initial-result" class="result-message incorrect-result" hidden>残念！不正解です！</p>
+            <div id="initial-answer-result" class="result-message correct-result" hidden>
+                <h3>正解です！</h3>
+                <p>職員に答えを告げると、追加で用紙を手渡された。</p>
+            </div>
+        </section>
+
+        <section id="final-question" class="nazo-panel" aria-labelledby="final-question-title" hidden>
+            <div class="section-heading">
+                <p class="section-kicker">Final</p>
+                <h2 id="final-question-title">最終問題</h2>
+            </div>
+
+            <div class="image-frame">
+                <img src="assets/quiz_last.png" alt="最終問題">
+            </div>
+
+            <form id="final-answer-form" class="answer-form">
+                <label for="final-answer">最終問題の答えをカタカナで入力せよ</label>
+                <div class="answer-row">
+                    <input type="text" id="final-answer" name="final-answer" autocomplete="off" required>
+                    <button type="submit">確認</button>
+                </div>
+            </form>
+
+            <p id="incorrect-final-result" class="result-message incorrect-result" hidden>残念！不正解です！</p>
+            <div id="final-answer-result" class="result-message correct-result ending-box" hidden>
+                <h3>正解です！</h3>
+                <p>「おめでとうございます！見事謎を解き明かしましたね！<br>お疲れさまでした！」</p>
+                <p>...豪華賞品は？</p>
+                <p>「ここに置いてある本を<br>いつでも借りることができる権利を贈呈します！」</p>
+                <p>...それは確かに豪華賞品だ。<br>けど、もともと本は無料で借りられるじゃないか！</p>
+                <p>ここまで謎を解いてくれてありがとうございます。</p>
+                <p>制作者にぜひ感想をお寄せください。</p>
+            </div>
+        </section>
+
+        <a class="back-link" href="../../index.html#works">← Works に戻る</a>
+    </main>
+
+    <footer class="site-footer">
+        <small>&copy; Tom Etoile Studio</small>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
