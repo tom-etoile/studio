@@ -1,3 +1,7 @@
+body {
+    background: #eeeeee;
+}
+
 .answer-wrapper {
     max-width: 720px;
     min-height: calc(100vh - 168px);
@@ -26,12 +30,12 @@
 .answer-form label {
     display: grid;
     gap: 3px;
-    color: var(--text-main);
+    color: #172033;
     font-weight: 700;
 }
 
 .label-translation {
-    color: var(--text-sub);
+    color: #172033;
     font-size: 0.8rem;
     font-weight: 400;
 }
@@ -92,11 +96,11 @@
 
 .instruction-box {
     display: grid;
-    gap: 24px;
+    gap: 32px;
     padding: 28px;
     color: #000;
-    border: 4px double #000;
-    background: rgba(255, 255, 255, 0.96);
+    border: 6px double #000;
+    background: #fff;
 }
 
 .instruction-pair {
