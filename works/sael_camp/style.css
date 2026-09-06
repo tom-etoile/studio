@@ -40,6 +40,19 @@ body {
     font-weight: 400;
 }
 
+.input-note {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    color: #172033;
+    font-size: 0.86rem;
+    line-height: 1.5;
+}
+
+.input-note span[lang="en"] {
+    font-size: 0.92em;
+}
+
 .answer-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -63,6 +76,11 @@ body {
     box-shadow: 0 0 0 4px rgba(244, 213, 141, 0.16);
 }
 
+.answer-row input[aria-invalid="true"] {
+    border-color: #c62828;
+    box-shadow: 0 0 0 4px rgba(198, 40, 40, 0.16);
+}
+
 .answer-row button {
     display: inline-flex;
     align-items: center;
@@ -82,6 +100,30 @@ body {
 .answer-row button span {
     font-size: 0.78em;
     font-weight: 600;
+}
+
+.incorrect-result {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 12px 14px;
+    color: #7f1d1d;
+    border: 1px solid rgba(198, 40, 40, 0.6);
+    border-radius: 12px;
+    background: rgba(255, 235, 238, 0.92);
+}
+
+.incorrect-result[hidden] {
+    display: none;
+}
+
+.incorrect-result p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.incorrect-result p[lang="en"] {
+    font-size: 0.86rem;
 }
 
 .revealed-step {

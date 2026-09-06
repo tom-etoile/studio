@@ -14,9 +14,17 @@
                 <span>答えを入力</span>
                 <span class="label-translation" lang="en">Enter your answer</span>
             </label>
+            <p id="tour-input-note" class="input-note">
+                <span>半角アルファベットで入力してください。</span>
+                <span lang="en">Use half-width alphabetic characters.</span>
+            </p>
             <div class="answer-row">
-                <input id="tour-answer" name="tour-answer" type="text" autocomplete="off" autocapitalize="none" enterkeyhint="done" spellcheck="false">
+                <input id="tour-answer" name="tour-answer" type="text" pattern="[A-Za-z]+" aria-describedby="tour-input-note" autocomplete="off" autocapitalize="none" enterkeyhint="done" spellcheck="false">
                 <button type="submit">確認 <span lang="en">Check</span></button>
+            </div>
+            <div id="tour-error" class="incorrect-result" role="alert" hidden>
+                <p>答えが違います。</p>
+                <p lang="en">That answer is incorrect.</p>
             </div>
         </form>
 
@@ -37,9 +45,17 @@
                     <span>答えを入力</span>
                     <span class="label-translation" lang="en">Enter your answer</span>
                 </label>
+                <p id="sael-input-note" class="input-note">
+                    <span>半角アルファベットで入力してください。</span>
+                    <span lang="en">Use half-width alphabetic characters.</span>
+                </p>
                 <div class="answer-row">
-                    <input id="sael-answer" name="sael-answer" type="text" autocomplete="off" autocapitalize="none" enterkeyhint="done" spellcheck="false">
+                    <input id="sael-answer" name="sael-answer" type="text" pattern="[A-Za-z]+" aria-describedby="sael-input-note" autocomplete="off" autocapitalize="none" enterkeyhint="done" spellcheck="false">
                     <button type="submit">確認 <span lang="en">Check</span></button>
+                </div>
+                <div id="sael-error" class="incorrect-result" role="alert" hidden>
+                    <p>答えが違います。</p>
+                    <p lang="en">That answer is incorrect.</p>
                 </div>
             </form>
 

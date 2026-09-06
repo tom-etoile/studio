@@ -1,21 +1,34 @@
 function normalizeAnswer(value) {
-    return value.trim().normalize("NFKC").toUpperCase();
+    return value.trim().toUpperCase();
 }
 
-function revealOnAnswer({ formId, inputId, resultId, answer, focusId }) {
+function revealOnAnswer({ formId, inputId, errorId, resultId, answer, focusId }) {
     const form = document.getElementById(formId);
     const input = document.getElementById(inputId);
+    const error = document.getElementById(errorId);
     const result = document.getElementById(resultId);
+
+    input.addEventListener("input", () => {
+        error.hidden = true;
+        input.removeAttribute("aria-invalid");
+    });
 
     form.addEventListener("submit", event => {
         event.preventDefault();
 
-        if (normalizeAnswer(input.value) !== answer) {
+        const userAnswer = input.value.trim();
+        const isHalfWidthAlphabet = /^[A-Za-z]+$/.test(userAnswer);
+
+        if (!isHalfWidthAlphabet || normalizeAnswer(userAnswer) !== answer) {
+            error.hidden = false;
+            input.setAttribute("aria-invalid", "true");
             input.focus();
             input.select();
             return;
         }
 
+        error.hidden = true;
+        input.removeAttribute("aria-invalid");
         form.hidden = true;
         result.hidden = false;
 
@@ -27,6 +40,7 @@ function revealOnAnswer({ formId, inputId, resultId, answer, focusId }) {
 revealOnAnswer({
     formId: "tour-form",
     inputId: "tour-answer",
+    errorId: "tour-error",
     resultId: "tour-result",
     answer: "TOUR",
     focusId: "sael-answer"
@@ -35,6 +49,7 @@ revealOnAnswer({
 revealOnAnswer({
     formId: "sael-form",
     inputId: "sael-answer",
+    errorId: "sael-error",
     resultId: "sael-result",
     answer: "SAEL"
 });
